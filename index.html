@@ -110,6 +110,40 @@ body {
     gap: 10px;
   }
 }
+
+/* CO JSME SI Z PROJEKTU ODNESLI */
+.learning-outcome {
+  background: #fff;
+  border-radius: 10px;
+  padding: 18px 20px;
+  margin: 0 0 25px;
+}
+.learning-outcome h2 {
+  margin: 0 0 15px;
+  text-align: center;
+  font-size: 22px;
+  color: #333;
+}
+.learning-columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 15px;
+}
+.learning-item {
+  background: #f4f6f8;
+  border-radius: 8px;
+  padding: 14px;
+}
+.learning-item h3 {
+  margin: 0 0 8px;
+  font-size: 17px;
+  color: #315f91;
+}
+.learning-item p {
+  margin: 0;
+  line-height: 1.5;
+}
+
 </style>
 </head>
 
@@ -119,28 +153,24 @@ body {
 <div class="header">
 
   <div class="header-left">
-    <img src="logo-o2-chytra-skola.png">
-    <div class="support-text">Podpořeno z programu O2 Chytrá škola.</div>
+    <img src="logo-<section class="learning-outcome">
+  <h2>Co jsme si z projektu odnesli</h2>
+  <div class="learning-columns">
+    <div class="learning-item">
+      <h3>Co jsme dělali</h3>
+      <p>Vyhledávali jsme informace o tom, jaké údaje a informace bychom neměli zadávat do nástrojů umělé inteligence, a připravili jsme jejich přehled.</p>
+    </div>
+    <div class="learning-item">
+      <h3>Co jsme se naučili</h3>
+      <p>Rozpoznat citlivé a osobní informace, se kterými je potřeba zacházet opatrně, a přemýšlet, co sdílíme s online nástroji.</p>
+    </div>
+    <div class="learning-item">
+      <h3>Co jsme si uvědomili</h3>
+      <p>Ani při používání AI bychom neměli zapomínat na ochranu svého soukromí. Ne všechno, co víme nebo máme k dispozici, patří do online nástrojů.</p>
+    </div>
   </div>
+</section>
 
-  <div class="header-center">
-    <h1>Co nezadávat do AI</h1>
-    <h2>Vyhledáváme, co nezadávat do AI a sepisujeme to</h2>
-  </div>
-
-  <div class="header-right">
-    <img src="logo-zs-pastelka.png">
-  </div>
-
-</div>
-
-<!-- BLOK -->
-<div id="method">
-<b style="display:block;margin:0 0 7px">Jak jsme pracovali:</b>
-Připravili jsme pro vás přehled věcí, které byste neměli zadávat do jakýchkoliv nástrojů umělé inteligence.
-</div>
-
-<!-- GALERIE -->
 <div id="board" class="grid"></div>
 
 <!-- FULLSCREEN -->
