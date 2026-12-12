@@ -126,6 +126,16 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:22px 10px}
 .learning-item p,.learn-item p{margin:0}
 @media(max-width:650px){.learning-outcome{padding:15px}}
 
+
+/* Galerie plakátů ve stejném modrém bloku jako kvíz */
+#posterGallery{position:relative;overflow:hidden;background:linear-gradient(135deg,#edf5ff 0%,#f8fbff 58%,#eef6fc 100%);border:1px solid #cbdff2;padding:clamp(22px,3vw,34px)}
+#posterGallery:before{content:"";position:absolute;right:-48px;top:-65px;width:190px;height:190px;border-radius:50%;background:#dcecff;opacity:.65;pointer-events:none}
+#posterGallery h2{position:relative;display:flex;align-items:center;gap:12px;font-size:clamp(22px,2.4vw,29px);margin:0 0 8px;color:#1f4d7b}
+#posterGallery h2:before{content:"🎨";display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;flex:0 0 46px;border-radius:14px;background:#d9eaff;font-size:24px}
+#posterGallery>p{position:relative;color:#52677e;font-size:16px;margin:0 0 20px}
+#posterGallery .grid{position:relative;margin-bottom:0}
+@media(max-width:650px){#posterGallery{padding:15px}}
+
 </style>
 </head>
 <body>
@@ -171,11 +181,11 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:22px 10px}
  </div>
 </section>
 
-<section class="gallery-intro">
+<section class="quiz-panel" id="posterGallery">
  <h2>Co připravili žáci?</h2>
  <p>Prohlédni si také plakáty, ve kterých žáci shrnuli, jaké informace bychom neměli zadávat do umělé inteligence. Kliknutím na obrázek ho zvětšíš.</p>
+ <div id="board" class="grid" aria-label="Galerie žákovských plakátů"></div>
 </section>
-<div id="board" class="grid" aria-label="Galerie žákovských plakátů"></div>
 
 <div id="viewer" role="dialog" aria-modal="true" aria-label="Zvětšený plakát" onclick="closeViewer()">
  <div id="close" aria-label="Zavřít">×</div><img id="bigImg" alt="Zvětšený žákovský plakát">
