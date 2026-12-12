@@ -111,11 +111,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:22px 10px}
    <div class="feedback" id="feedback" role="status" aria-live="polite"></div>
    <div class="chat-actions"><span class="score" id="hint">Vyber jednu z možností.</span><button class="next-btn" id="nextBtn" disabled>Další situace</button></div>
   </div>
-  <div class="result" id="result" aria-live="polite">
-   <h3>Prošel/prošla jsi všech 10 situací.</h3>
-   <p>Teď už víš, na co si dát při používání umělé inteligence pozor. Než něco odešleš, vždy se zamysli, zda nesdílíš víc, než je potřeba.</p>
-   <button class="restart-btn" id="restartBtn">Projít situace znovu</button>
-  </div>
+  
  </div>
 </section>
 
@@ -210,7 +206,8 @@ function renderScene(){
  $("feedback").className="feedback";$("feedback").textContent="";
  $("hint").textContent="Vyber jednu z možností.";
  $("nextBtn").disabled=true;
- $("nextBtn").textContent=current===scenes.length-1?"Dokončit":"Další situace";
+ $("nextBtn").textContent="Další situace";
+ $("nextBtn").style.display="";
 }
 function choose(index){
  if(answered)return;answered=true;
@@ -229,13 +226,8 @@ function choose(index){
 $("nextBtn").addEventListener("click",()=>{
  if(!answered)return;
  if(current<scenes.length-1){current++;renderScene();}
- else finishGame();
+ else $("nextBtn").style.display="none";
 });
-function finishGame(){
- $("game").style.display="none";$("result").classList.add("show");
- $("progressBar").style.width="100%";
-}
-$("restartBtn").addEventListener("click",()=>{current=0;$("result").classList.remove("show");$("game").style.display="block";renderScene();});
 renderScene();
 
 const images=["\"https://raw.githubusercontent.com/zspastelka/Co-nezadavat-do-AI/main/img/AI%204.C_1.jpg\"","\"https://raw.githubusercontent.com/zspastelka/Co-nezadavat-do-AI/main/img/AI%204.C_2.jpg\"","\"https://raw.githubusercontent.com/zspastelka/Co-nezadavat-do-AI/main/img/AI%204.C_3.jpg\"","\"https://raw.githubusercontent.com/zspastelka/Co-nezadavat-do-AI/main/img/AI%204.C_4.jpg\"","\"https://raw.githubusercontent.com/zspastelka/Co-nezadavat-do-AI/main/img/AI%204.C_5.jpg\"","\"https://raw.githubusercontent.com/zspastelka/Co-nezadavat-do-AI/main/img/AI%204.C_6.jpg\"","\"https://raw.githubusercontent.com/zspastelka/Co-nezadavat-do-AI/main/img/AI%204.C_7.jpg\"","\"https://raw.githubusercontent.com/zspastelka/Co-nezadavat-do-AI/main/img/AI%204.C_8.jpg\"","\"https://raw.githubusercontent.com/zspastelka/Co-nezadavat-do-AI/main/img/AI%204.C_9.jpg\"","\"https://raw.githubusercontent.com/zspastelka/Co-nezadavat-do-AI/main/img/AI%204.C_10.jpg\"","\"https://raw.githubusercontent.com/zspastelka/Co-nezadavat-do-AI/main/img/AI%204.C_11.jpg\"","\"https://raw.githubusercontent.com/zspastelka/Co-nezadavat-do-AI/main/img/AI%204.C_12.jpg\""];
