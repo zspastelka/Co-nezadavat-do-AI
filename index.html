@@ -183,6 +183,16 @@ const scenes=[
   {text:"Nechat telefonní číslo, ale smazat jen jméno.",correct:false,feedback:"Samotné telefonní číslo je také osobní údaj. Mysli na všechny informace, podle kterých lze člověka poznat nebo kontaktovat."}
  ]}
 ];
+// Pořadí možností se při každém otevření stránky promíchá.
+function shuffleOptions(){
+ scenes.forEach(scene=>{
+  for(let i=scene.options.length-1;i>0;i--){
+   const j=Math.floor(Math.random()*(i+1));
+   [scene.options[i],scene.options[j]]=[scene.options[j],scene.options[i]];
+  }
+ });
+}
+shuffleOptions();
 let current=0,answered=false;
 const $=id=>document.getElementById(id);
 function renderScene(){
