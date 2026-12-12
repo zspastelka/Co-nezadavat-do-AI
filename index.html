@@ -277,7 +277,7 @@ $("nextBtn").addEventListener("click",()=>{
 });
 renderScene();
 
-const images=["\"https://raw.githubusercontent.com/zspastelka/Co-nezadavat-do-AI/main/img/AI%204.C_1.jpg\"","\"https://raw.githubusercontent.com/zspastelka/Co-nezadavat-do-AI/main/img/AI%204.C_2.jpg\"","\"https://raw.githubusercontent.com/zspastelka/Co-nezadavat-do-AI/main/img/AI%204.C_3.jpg\"","\"https://raw.githubusercontent.com/zspastelka/Co-nezadavat-do-AI/main/img/AI%204.C_4.jpg\"","\"https://raw.githubusercontent.com/zspastelka/Co-nezadavat-do-AI/main/img/AI%204.C_5.jpg\"","\"https://raw.githubusercontent.com/zspastelka/Co-nezadavat-do-AI/main/img/AI%204.C_6.jpg\"","\"https://raw.githubusercontent.com/zspastelka/Co-nezadavat-do-AI/main/img/AI%204.C_7.jpg\"","\"https://raw.githubusercontent.com/zspastelka/Co-nezadavat-do-AI/main/img/AI%204.C_8.jpg\"","\"https://raw.githubusercontent.com/zspastelka/Co-nezadavat-do-AI/main/img/AI%204.C_9.jpg\"","\"https://raw.githubusercontent.com/zspastelka/Co-nezadavat-do-AI/main/img/AI%204.C_10.jpg\"","\"https://raw.githubusercontent.com/zspastelka/Co-nezadavat-do-AI/main/img/AI%204.C_11.jpg\"","\"https://raw.githubusercontent.com/zspastelka/Co-nezadavat-do-AI/main/img/AI%204.C_12.jpg\""];
+const images=Array.from({length:12},(_,i)=>`img/AI%204.C_${i+1}.jpg`)
 const board=$("board");
 images.forEach((src,i)=>{
  const box=document.createElement("div");box.className="case";
