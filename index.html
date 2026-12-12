@@ -102,7 +102,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:22px 10px}
  <div class="chat-content">
   <p class="chat-instructions">Přečti si konverzaci a vyber zprávu, kterou bys odeslal/a. Po každé volbě se dozvíš, proč je bezpečná, nebo v čem je problém.</p>
   <div id="game">
-   <div class="progress-row"><span id="stepLabel">Situace 1 ze 3</span><span id="scoreLabel">Správně: 0</span></div>
+   <div class="progress-row"><span id="stepLabel">Situace 1 z 10</span><span>Postup hrou</span></div>
    <div class="progress"><span id="progressBar"></span></div>
    <div class="scene-label" id="sceneLabel">Situace 1 · Školní projekt</div>
    <div class="chat-window" id="chatWindow"></div>
@@ -112,10 +112,9 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:22px 10px}
    <div class="chat-actions"><span class="score" id="hint">Vyber jednu z možností.</span><button class="next-btn" id="nextBtn" disabled>Další situace</button></div>
   </div>
   <div class="result" id="result" aria-live="polite">
-   <h3>Konverzace dokončena!</h3>
-   <div class="result-score" id="finalScore">0 ze 3</div>
-   <p id="resultText"></p>
-   <button class="restart-btn" id="restartBtn">Zkusit znovu</button>
+   <h3>Prošel/prošla jsi všech 10 situací.</h3>
+   <p>Teď už víš, na co si dát při používání umělé inteligence pozor. Než něco odešleš, vždy se zamysli, zda nesdílíš víc, než je potřeba.</p>
+   <button class="restart-btn" id="restartBtn">Projít situace znovu</button>
   </div>
  </div>
 </section>
@@ -184,12 +183,11 @@ const scenes=[
   {text:"Nechat telefonní číslo, ale smazat jen jméno.",correct:false,feedback:"Samotné telefonní číslo je také osobní údaj. Mysli na všechny informace, podle kterých lze člověka poznat nebo kontaktovat."}
  ]}
 ];
-let current=0,score=0,answered=false;
+let current=0,answered=false;
 const $=id=>document.getElementById(id);
 function renderScene(){
  const s=scenes[current];answered=false;
- $("stepLabel").textContent="Situace "+(current+1)+" ze "+scenes.length;
- $("scoreLabel").textContent="Správně: "+score;
+ $("stepLabel").textContent="Situace "+(current+1)+" z "+scenes.length;
  $("progressBar").style.width=(current/scenes.length*100)+"%";
  $("sceneLabel").textContent=s.label;
  $("chatWindow").innerHTML='<div class="bubble ai"><small>AI ASISTENT</small>'+s.ai+'</div>';
@@ -202,12 +200,12 @@ function renderScene(){
  $("feedback").className="feedback";$("feedback").textContent="";
  $("hint").textContent="Vyber jednu z možností.";
  $("nextBtn").disabled=true;
- $("nextBtn").textContent=current===scenes.length-1?"Zobrazit výsledek":"Další situace";
+ $("nextBtn").textContent=current===scenes.length-1?"Dokončit":"Další situace";
 }
 function choose(index){
  if(answered)return;answered=true;
  const s=scenes[current],choice=s.options[index];
- if(choice.correct)score++;
+
  [...$("options").children].forEach((b,i)=>{
   b.disabled=true;
   if(s.options[i].correct)b.classList.add("correct");
@@ -215,21 +213,19 @@ function choose(index){
  });
  $("feedback").className="feedback show "+(choice.correct?"good":"bad");
  $("feedback").innerHTML="<strong>"+(choice.correct?"Správná volba!":"Tady pozor!")+"</strong>"+choice.feedback;
- $("hint").textContent=choice.correct?"Získáváš bod.":"Tentokrát bez bodu, ale znáš důvod.";
- $("scoreLabel").textContent="Správně: "+score;
+ $("hint").textContent=choice.correct?"Pokračuj další situací.":"Přečti si vysvětlení a pokračuj dál.";
  $("nextBtn").disabled=false;
 }
 $("nextBtn").addEventListener("click",()=>{
  if(!answered)return;
  if(current<scenes.length-1){current++;renderScene();}
- else showResult();
+ else finishGame();
 });
-function showResult(){
+function finishGame(){
  $("game").style.display="none";$("result").classList.add("show");
- $("progressBar").style.width="100%";$("finalScore").textContent=score+" ze 3";
- $("resultText").textContent=score===3?"Skvěle! Umíš přemýšlet nad tím, jaké informace do AI patří a které mají zůstat soukromé.":score===2?"Dobrá práce! Většinu situací jsi vyřešil/a bezpečně. Projdi si ještě vysvětlení u ostatních možností.":"Každá chyba je příležitost se něco naučit. Zkus si situace projít znovu a zapamatuj si, které údaje je potřeba chránit.";
+ $("progressBar").style.width="100%";
 }
-$("restartBtn").addEventListener("click",()=>{current=0;score=0;$("result").classList.remove("show");$("game").style.display="block";renderScene();});
+$("restartBtn").addEventListener("click",()=>{current=0;$("result").classList.remove("show");$("game").style.display="block";renderScene();});
 renderScene();
 
 const images=["\"https://raw.githubusercontent.com/zspastelka/Co-nezadavat-do-AI/main/img/AI%204.C_1.jpg\"","\"https://raw.githubusercontent.com/zspastelka/Co-nezadavat-do-AI/main/img/AI%204.C_2.jpg\"","\"https://raw.githubusercontent.com/zspastelka/Co-nezadavat-do-AI/main/img/AI%204.C_3.jpg\"","\"https://raw.githubusercontent.com/zspastelka/Co-nezadavat-do-AI/main/img/AI%204.C_4.jpg\"","\"https://raw.githubusercontent.com/zspastelka/Co-nezadavat-do-AI/main/img/AI%204.C_5.jpg\"","\"https://raw.githubusercontent.com/zspastelka/Co-nezadavat-do-AI/main/img/AI%204.C_6.jpg\"","\"https://raw.githubusercontent.com/zspastelka/Co-nezadavat-do-AI/main/img/AI%204.C_7.jpg\"","\"https://raw.githubusercontent.com/zspastelka/Co-nezadavat-do-AI/main/img/AI%204.C_8.jpg\"","\"https://raw.githubusercontent.com/zspastelka/Co-nezadavat-do-AI/main/img/AI%204.C_9.jpg\"","\"https://raw.githubusercontent.com/zspastelka/Co-nezadavat-do-AI/main/img/AI%204.C_10.jpg\"","\"https://raw.githubusercontent.com/zspastelka/Co-nezadavat-do-AI/main/img/AI%204.C_11.jpg\"","\"https://raw.githubusercontent.com/zspastelka/Co-nezadavat-do-AI/main/img/AI%204.C_12.jpg\""];
