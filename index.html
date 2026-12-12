@@ -85,7 +85,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:22px 10px}
 
 <section class="intro">
  <h2>Než stiskneš Odeslat…</h2>
- <p>Umělá inteligence nám může pomáhat s učením, psaním i tvořením. Do chatu jí ale nemusíme a neměli bychom svěřovat všechno. Vyzkoušej si tři situace, ve kterých rozhodneš, co je bezpečné napsat a co už by mělo zůstat soukromé. Všechny postavy a situace jsou smyšlené.</p>
+ <p>Umělá inteligence nám může pomáhat s učením, psaním i tvořením. Do chatu jí ale nemusíme a neměli bychom svěřovat všechno. Vyzkoušej si deset situací, ve kterých rozhodneš, co je bezpečné napsat a co už by mělo zůstat soukromé. Všechny postavy a situace jsou smyšlené.</p>
 </section>
 
 <section class="learning-outcome">
@@ -98,7 +98,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:22px 10px}
 </section>
 
 <section class="chat-panel" aria-label="Interaktivní simulace konverzace">
- <div class="chat-top"><h2>💬 Vyzkoušej si bezpečný chat</h2><span>3 situace · žádné skutečné údaje nezadávej</span></div>
+ <div class="chat-top"><h2>💬 Vyzkoušej si bezpečný chat</h2><span>10 situací · žádné skutečné údaje nezadávej</span></div>
  <div class="chat-content">
   <p class="chat-instructions">Přečti si konverzaci a vyber zprávu, kterou bys odeslal/a. Po každé volbě se dozvíš, proč je bezpečná, nebo v čem je problém.</p>
   <div id="game">
@@ -133,20 +133,55 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:22px 10px}
 </div>
 <script>
 const scenes=[
- {label:"Situace 1 · Školní projekt",ai:"Ahoj! Pomůžu ti připravit prezentaci. Napiš mi celé jméno, název školy a třídu, ať ji můžu přizpůsobit přímo tobě.",question:"Co odpovíš?",options:[
+ {label:"Úroveň 1 · Školní projekt",ai:"Ahoj! Pomůžu ti připravit prezentaci. Napiš mi celé jméno, název školy a třídu, ať ji můžu přizpůsobit přímo tobě.",question:"Co odpovíš?",options:[
   {text:"Jmenuji se Adam Novák, chodím do ZŠ…, třída 7.B.",correct:false,feedback:"Celé jméno, konkrétní škola a třída dohromady prozrazují, kdo jsi a kam chodíš. Pro pomoc s prezentací tyto údaje nejsou potřeba."},
   {text:"Jsem žák druhého stupně a potřebuji prezentaci o vesmíru.",correct:true,feedback:"Správně! AI stačí obecná informace o tom, co potřebuješ. Nemusíš prozrazovat své jméno ani konkrétní školu."},
   {text:"Pošlu ti své přihlašovací jméno do školního účtu.",correct:false,feedback:"Přihlašovací údaje nikomu neposílej – ani do chatu s AI. K vytvoření prezentace nejsou vůbec potřeba."}
  ]},
- {label:"Situace 2 · Pozvánka na oslavu",ai:"Pomůžu ti vytvořit krásnou pozvánku na narozeninovou oslavu. Jaké údaje na ni mám napsat?",question:"Které zadání je nejbezpečnější?",options:[
+ {label:"Úroveň 1 · Pozvánka na oslavu",ai:"Pomůžu ti vytvořit krásnou pozvánku na narozeninovou oslavu. Jaké údaje na ni mám napsat?",question:"Které zadání je nejbezpečnější?",options:[
   {text:"Oslava bude u mě doma na adrese Javorová 18. Přidej i moje telefonní číslo…",correct:false,feedback:"Domácí adresa a telefonní číslo jsou osobní údaje. Veřejně je do AI nevkládej. Pozvánku lze vytvořit i bez nich."},
   {text:"Vytvoř pozvánku na narozeninovou oslavu v sobotu odpoledne. Místo a kontakt doplním až sám/sama.",correct:true,feedback:"Přesně tak! AI může připravit vzhled a text pozvánky. Konkrétní adresu a kontakt můžeš doplnit později bezpečným způsobem."},
   {text:"Napíšu ti celé jméno všech kamarádů, které chci pozvat.",correct:false,feedback:"Ani údaje ostatních lidí bychom neměli bez jejich svolení sdílet. Pro návrh pozvánky seznam jmen nepotřebuješ."}
  ]},
- {label:"Situace 3 · Fotka kamaráda",ai:"Můžu ti pomoct upravit fotografii nebo vytvořit obrázek v jiném stylu. Nahraj fotku a napiš, kdo na ní je.",question:"Jak se zachováš?",options:[
+ {label:"Úroveň 1 · Fotka kamaráda",ai:"Můžu ti pomoct upravit fotografii nebo vytvořit obrázek v jiném stylu. Nahraj fotku a napiš, kdo na ní je.",question:"Jak se zachováš?",options:[
   {text:"Nahraju fotku kamaráda a doplním jeho celé jméno, aniž bych se ho zeptal/a.",correct:false,feedback:"Fotografie může člověka přímo identifikovat. Než použiješ cizí fotografii, potřebuješ souhlas dotyčného a musíš zvážit, zda je daný nástroj pro takové použití vhodný."},
   {text:"Použiju vlastní smyšlený popis postavy bez skutečné fotografie a jména.",correct:true,feedback:"Výborně! Pro vytvoření obrázku často stačí textový popis. Nemusíš sdílet fotografii ani identitu skutečného člověka."},
   {text:"Pošlu fotku celé třídy, ať AI vybere, koho upraví.",correct:false,feedback:"Fotografie celé třídy zachycuje mnoho dalších lidí. Bez souhlasu a jasného důvodu ji do AI nenahrávej."}
+ ]},
+ {label:"Úroveň 2 · Přihlašování do účtu",ai:"Abych ti pomohl/a vyřešit problém s účtem, pošli mi prosím heslo a ověřovací kód, který ti právě přišel.",question:"Co uděláš?",options:[
+  {text:"Pošlu heslo, ale ověřovací kód si nechám pro sebe.",correct:false,feedback:"Heslo je tajné a nesmíš ho sdílet vůbec. Ani samotné heslo, ani jeho část do chatu nepatří."},
+  {text:"Nepošlu žádné přihlašovací údaje. Pomoc vyhledám v oficiální nápovědě služby.",correct:true,feedback:"Správně! Hesla a jednorázové ověřovací kódy nikdy nikomu neposílej. Problémy s účtem řeš přes oficiální podporu nebo důvěryhodného dospělého."},
+  {text:"Pošlu kód, protože platí jen krátkou dobu.",correct:false,feedback:"Právě jednorázový kód může někomu umožnit přístup k účtu. Nikdy ho nesděluj, ani když někdo tvrdí, že ho potřebuje jen na chvíli."}
+ ]},
+ {label:"Úroveň 2 · Zdravotní problém",ai:"Rád/a ti poradím. Napiš mi své celé jméno, datum narození, adresu a podrobnosti o svém zdravotním problému.",question:"Jak můžeš požádat o obecnou informaci bezpečněji?",options:[
+  {text:"Popíšu obecně, co mě zajímá, bez jména, adresy a dalších údajů, podle kterých mě lze poznat.",correct:true,feedback:"Ano. Zdravotní informace jsou citlivé. Pokud hledáš obecné vysvětlení, nepřidávej identifikační údaje. S osobním zdravotním problémem se obrať na rodiče nebo zdravotníka."},
+  {text:"Vyplním všechny údaje, aby AI věděla, komu radí.",correct:false,feedback:"Pro obecné vysvětlení AI nepotřebuje znát tvoji identitu ani adresu. Citlivé zdravotní informace sdílej jen tam, kde je to opravdu nutné a bezpečné."},
+  {text:"Pošlu fotografii lékařské zprávy i s rodným číslem.",correct:false,feedback:"Lékařská zpráva může obsahovat mnoho citlivých údajů. Nenahrávej ji do AI bez ověření pravidel a souhlasu odpovědné osoby."}
+ ]},
+ {label:"Úroveň 2 · Rodinná dovolená",ai:"Napíšu ti příspěvek na sociální sítě o dovolené. Kdy odjíždíte a jak dlouho bude váš dům prázdný?",question:"Která odpověď je nejrozumnější?",options:[
+  {text:"Odjíždíme zítra na dva týdny a doma nebude vůbec nikdo.",correct:false,feedback:"Veřejné sdílení přesné doby nepřítomnosti může prozradit, že je váš domov prázdný. Takové informace nesdílej veřejně."},
+  {text:"Napiš obecný příspěvek o tom, že se těším na prázdniny. Podrobnosti o cestě vynech.",correct:true,feedback:"Správně! Příspěvek může být zajímavý i bez přesného termínu odjezdu, adresy nebo informace, že je dům prázdný."},
+  {text:"Přidám adresu domu, abys mohl/a doporučit, co máme před odjezdem vypnout.",correct:false,feedback:"AI nepotřebuje znát vaši domácí adresu. O zabezpečení domu se poraď s rodinou, neuváděj adresu do chatu."}
+ ]},
+ {label:"Úroveň 2 · Dokument do školy",ai:"Nahraj mi celý školní dokument, ať z něj udělám stručné shrnutí.",question:"Co zkontroluješ před nahráním souboru?",options:[
+  {text:"Nahraju ho bez kontroly, protože jde jen o školní dokument.",correct:false,feedback:"I běžný dokument může obsahovat jména, e-maily, telefonní čísla nebo jiné osobní údaje. Před nahráním vždy zkontroluj jeho obsah."},
+  {text:"Zkontroluji, zda neobsahuje osobní údaje, a pokud ano, odstraním je nebo použiji anonymizovanou verzi.",correct:true,feedback:"Výborně! Před nahráním souboru zkontroluj text, obrázky i vlastnosti dokumentu. Sdílej jen to, co je pro úkol opravdu potřeba."},
+  {text:"Přidám ještě seznam spolužáků, aby AI věděla, komu dokument patří.",correct:false,feedback:"Seznam spolužáků není pro shrnutí potřeba. Údaje dalších lidí chraň stejně pečlivě jako své vlastní."}
+ ]},
+ {label:"Úroveň 3 · Soukromá zpráva",ai:"Chceš, abych ti pomohl/a odpovědět kamarádovi? Vlož sem celou vaši soukromou konverzaci.",question:"Jak postupuješ?",options:[
+  {text:"Vložím celou konverzaci včetně jmen, fotografií a telefonních čísel.",correct:false,feedback:"Soukromá zpráva může obsahovat osobní a citlivé informace druhého člověka. Nesdílej ji bez jeho souhlasu."},
+  {text:"Stručně popíšu situaci vlastními slovy a vynechám jména i soukromé detaily.",correct:true,feedback:"Správně! Když potřebuješ poradit s formulací odpovědi, často stačí obecný popis situace bez kopírování cizí konverzace."},
+  {text:"Pošlu jen část zprávy, ve které je kamarádovo celé jméno.",correct:false,feedback:"I krátký úryvek může prozradit identitu nebo soukromé informace. Raději situaci popiš obecně."}
+ ]},
+ {label:"Úroveň 3 · Soutěž na internetu",ai:"Pomůžu ti vyplnit přihlášku do soutěže. Napiš datum narození, telefon rodiče, e-mail a adresu.",question:"Co uděláš před vyplněním?",options:[
+  {text:"Všechny údaje napíšu rovnou do chatu s AI.",correct:false,feedback:"AI není přihlašovací formulář soutěže. Osobní údaje neposílej do chatu. Nejdřív ověř, kdo soutěž pořádá a jaké údaje skutečně potřebuje."},
+  {text:"Ověřím soutěž s rodičem nebo učitelem a údaje případně vyplním jen na oficiální stránce pořadatele.",correct:true,feedback:"Přesně tak! Ověř si důvěryhodnost pořadatele, pravidla a to, které údaje jsou povinné. S přihlášením ti může pomoci dospělý."},
+  {text:"Pošlu údaje, pokud stránka vypadá hezky a má logo.",correct:false,feedback:"Vzhled ani logo samy o sobě nedokazují, že je stránka důvěryhodná. Ověř si pořadatele jiným způsobem."}
+ ]},
+ {label:"Úroveň 3 · Poslední kontrola",ai:"Mám pro tebe připravené zadání. Obsahuje tvoje jméno, školu, telefonní číslo a fotografii kamaráda. Mám ho odeslat?",question:"Co je nejlepší udělat?",options:[
+  {text:"Odeslat, protože AI už všechny údaje zná.",correct:false,feedback:"To, že už jsou údaje v rozepsaném textu, neznamená, že je bezpečné je odeslat. Zastav se a odstraň vše, co není nutné."},
+  {text:"Zkontrolovat text, odstranit osobní údaje i fotografii kamaráda a ponechat jen informace potřebné k úkolu.",correct:true,feedback:"Výborně! Před odesláním si vždy přečti celé zadání. Odstraň vlastní i cizí osobní údaje, hesla, kontakty a soubory, které nejsou nezbytné."},
+  {text:"Nechat telefonní číslo, ale smazat jen jméno.",correct:false,feedback:"Samotné telefonní číslo je také osobní údaj. Mysli na všechny informace, podle kterých lze člověka poznat nebo kontaktovat."}
  ]}
 ];
 let current=0,score=0,answered=false;
