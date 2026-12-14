@@ -181,9 +181,11 @@ footer,.footer{color:var(--muted,#64748b)}
 /* Ztučnění hlavního nadpisu podle stránky Od kresby k AI realitě */
 .header-center h1,.header-center .page-title,h1{font-weight:700}
 /* Herní část přes celou šířku stránky jako hlavní blok na stránce Odhalujeme nesrovnalosti */
-.chat-panel{width:100%;max-width:none}
-.chat-content{width:100%;max-width:none;padding-top:12px}
-.chat-window,.options{width:100%;max-width:none}
+.chat-panel{display:block;width:100%;max-width:none;margin:0 0 18px;padding:0;box-sizing:border-box}
+.chat-content{display:block;width:100%;max-width:none;padding:22px;box-sizing:border-box}
+.chat-window,.options{display:block;width:100%;max-width:none;box-sizing:border-box}
+.bubble.ai{display:block;width:100%;max-width:none;box-sizing:border-box}
+@media(max-width:650px){.chat-content{padding:15px}}
 </style>
 </head>
 <body>
