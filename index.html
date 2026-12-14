@@ -57,9 +57,9 @@ body{margin:0;padding:20px;font-family:Arial,sans-serif;background:var(--bg);col
 .score{font-size:14px;color:var(--muted)}
 .next-btn,.restart-btn{border:0;border-radius:9px;background:#245b91;color:#fff;padding:11px 18px;font-size:15px;font-weight:bold;cursor:pointer}
 .next-btn:disabled{background:#aab8c7;cursor:not-allowed}
-.result{display:none;text-align:center;padding:24px 12px}
+.result{display:none;text-align:center;background:#f8fafc;border:1px solid var(--line);border-radius:14px;padding:24px;max-width:760px;margin:auto;line-height:1.6}
 .result.show{display:block}
-.result h3{font-size:25px;color:#234f7e;margin:0 0 8px}
+.result h3{font-size:24px;color:#234f7e;margin:0 0 10px}
 .result-score{font-size:38px;font-weight:bold;color:#245b91;margin:10px 0}
 .result p{max-width:700px;margin:8px auto 18px}
 .gallery-intro{margin-top:24px}
@@ -224,7 +224,7 @@ footer,.footer{color:var(--muted,#64748b)}
    <div class="feedback" id="feedback" role="status" aria-live="polite"></div>
    <div class="chat-actions"><button class="next-btn" id="nextBtn" disabled>Další situace</button></div>
   </div>
-  
+  <div class="result" id="quizResult" aria-live="polite"></div>
  </div>
 </section>
 
@@ -334,8 +334,27 @@ function choose(index){
 }
 $("nextBtn").addEventListener("click",()=>{
  if(!answered)return;
- if(current<scenes.length-1){current++;renderScene();}
- else $("nextBtn").style.display="none";
+ if(current<scenes.length-1){
+  current++;
+  renderScene();
+ }else{
+  $("progressBar").style.width="100%";
+  $("game").style.display="none";
+  $("quizResult").classList.add("show");
+  $("quizResult").innerHTML=
+   "<h3>Hotovo!</h3>"+
+   "<p class='result-score'>"+correctCount+" z "+scenes.length+"</p>"+
+   "<p>Správně jsi vyřešil/a "+correctCount+" z "+scenes.length+" situací.</p>"+
+   "<p>Při používání AI si vždy rozmysli, jaké informace sdílíš. Osobní a citlivé údaje, hesla ani soukromé informace ostatních do AI chatu nepatří. Když si nejsi jistý/á, poraď se s důvěryhodným dospělým.</p>"+
+   "<button class='restart-btn' id='quizRestart' type='button'>Zkusit znovu</button>";
+  $("quizRestart").addEventListener("click",()=>{
+   current=0;correctCount=0;answered=false;
+   $("quizResult").classList.remove("show");
+   $("quizResult").innerHTML="";
+   $("game").style.display="";
+   renderScene();
+  });
+ }
 });
 renderScene();
 
