@@ -216,7 +216,7 @@ footer,.footer{color:var(--muted,#64748b)}
  <div class="chat-content">
   <p class="chat-instructions">Přečti si konverzaci a vyber zprávu, kterou bys odeslal/a. Po každé volbě se dozvíš, proč je bezpečná, nebo v čem je problém.</p>
   <div id="game">
-   <div class="progress-row"><span id="stepLabel">Situace 1 z 10</span><span id="activityScore">Zatím správně: 0</span></div>
+   <div class="progress-row"><span id="stepLabel">1 z 10</span><span id="activityScore">Zatím správně: 0</span></div>
    <div class="progress"><span id="progressBar"></span></div>
    <div class="scene-label" id="sceneLabel">Situace 1 · Školní projekt</div>
    <div class="chat-window" id="chatWindow"></div>
@@ -303,7 +303,7 @@ let current=0,answered=false,correctCount=0;
 const $=id=>document.getElementById(id);
 function renderScene(){
  const s=scenes[current];answered=false;
- $("stepLabel").textContent="Situace "+(current+1)+" z "+scenes.length;
+ $("stepLabel").textContent=(current+1)+" z "+scenes.length;
  $("activityScore").textContent="Zatím správně: "+correctCount;
  $("progressBar").style.width=(current/scenes.length*100)+"%";
  $("sceneLabel").textContent=s.label;
