@@ -331,7 +331,7 @@ function choose(index){
  });
  $("feedback").className="feedback show "+(choice.correct?"good":"bad");
  $("feedback").innerHTML="<strong>"+(choice.correct?"Správná volba!":"Tady pozor!")+"</strong>"+choice.feedback;
- $("hint").textContent=choice.correct?"Pokračuj další situací.":"Přečti si vysvětlení a pokračuj dál.";
+ $("hint").textContent="";
  $("nextBtn").disabled=false;
 }
 $("nextBtn").addEventListener("click",()=>{
