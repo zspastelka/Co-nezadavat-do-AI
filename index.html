@@ -314,7 +314,7 @@ function renderScene(){
  });
  $("feedback").className="feedback";$("feedback").textContent="";
  $("nextBtn").disabled=true;
- $("nextBtn").textContent="Další situace";
+ $("nextBtn").textContent=current===scenes.length-1?"Zobrazit vyhodnocení":"Další situace";
  $("nextBtn").style.display="";
 }
 function choose(index){
