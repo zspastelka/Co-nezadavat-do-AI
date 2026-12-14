@@ -222,7 +222,7 @@ footer,.footer{color:var(--muted,#64748b)}
    <p class="question" id="question"></p>
    <div class="options" id="options"></div>
    <div class="feedback" id="feedback" role="status" aria-live="polite"></div>
-   <div class="chat-actions"><span class="score" id="hint">Vyber jednu z možností.</span><button class="next-btn" id="nextBtn" disabled>Další situace</button></div>
+   <div class="chat-actions"><button class="next-btn" id="nextBtn" disabled>Další situace</button></div>
   </div>
   
  </div>
@@ -313,7 +313,6 @@ function renderScene(){
   b.addEventListener("click",()=>choose(i));$("options").appendChild(b);
  });
  $("feedback").className="feedback";$("feedback").textContent="";
- $("hint").textContent="Vyber jednu z možností.";
  $("nextBtn").disabled=true;
  $("nextBtn").textContent="Další situace";
  $("nextBtn").style.display="";
@@ -331,7 +330,6 @@ function choose(index){
  });
  $("feedback").className="feedback show "+(choice.correct?"good":"bad");
  $("feedback").innerHTML="<strong>"+(choice.correct?"Správná volba!":"Tady pozor!")+"</strong>"+choice.feedback;
- $("hint").textContent="";
  $("nextBtn").disabled=false;
 }
 $("nextBtn").addEventListener("click",()=>{
